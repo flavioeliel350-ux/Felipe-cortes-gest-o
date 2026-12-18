@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Plus, ReceiptText, Trash2, X } from 'lucide-react';
+import { formatMonthLowerName } from '../lib/dates';
 import {
   EXPENSE_CATEGORIES,
   formatBRL,
-  getMonthLowerName,
-  getShortMonth,
   type ExpenseCategory,
   type ExpenseEntry,
 } from '../lib/types';
@@ -18,7 +17,6 @@ interface ExpensesViewProps {
     category: ExpenseCategory;
     description: string;
     amount: number;
-    dateLabel: string;
   }) => void;
   onDeleteExpense: (expenseId: string) => void;
   onEditExpense: (expense: ExpenseEntry) => void;
@@ -36,7 +34,6 @@ export function ExpensesView({
   const [selectedCategory, setSelectedCategory] = useState<ExpenseCategory>('Aluguel/Cadeira');
   const [descInput, setDescInput] = useState('');
   const [amountInput, setAmountInput] = useState('');
-  const [dateInput, setDateInput] = useState(`18 ${getShortMonth(monthKey)}`);
   const [formError, setFormError] = useState<string | null>(null);
 
   const totalExpenses = expenses.reduce((sum, item) => sum + item.amount, 0);
@@ -46,7 +43,6 @@ export function ExpensesView({
   const profitPct = revenue > 0 ? Math.max(0, 100 - expensePct) : 0;
 
   function openSheet() {
-    setDateInput(`18 ${getShortMonth(monthKey)}`);
     setFormError(null);
     setSheetOpen(true);
   }
@@ -59,12 +55,10 @@ export function ExpensesView({
       return;
     }
     const cleanDesc = (descInput.trim() || selectedCategory).slice(0, 120);
-    const cleanDate = (dateInput.trim() || `18 ${getShortMonth(monthKey)}`).slice(0, 24);
     onAddExpense({
       category: selectedCategory,
       description: cleanDesc,
       amount: Math.round(numeric * 100) / 100,
-      dateLabel: cleanDate,
     });
     setDescInput('');
     setAmountInput('');
@@ -151,14 +145,14 @@ export function ExpensesView({
           </button>
         </div>
 
-        {/* Chronological Expenses List */}
+        {/* Monthly Expenses List */}
         <section
           className="flex flex-col gap-gutter-sm lg:col-span-7"
           aria-label="Lista de despesas do mês"
         >
           <div className="flex items-center justify-between px-gutter-xs">
             <h2 className="font-title text-title-md text-dark-on-surface">
-              Lançamentos de {getMonthLowerName(monthKey)}
+              Lançamentos de {formatMonthLowerName(monthKey)}
             </h2>
             <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums">
               {expenses.length} {expenses.length === 1 ? 'item' : 'itens'}
@@ -195,7 +189,7 @@ export function ExpensesView({
                         {expense.description}
                       </span>
                       <span className="font-label text-label-sm text-dark-on-surface-variant truncate">
-                        {expense.dateLabel} · {expense.category}
+                        {expense.category}
                       </span>
                     </div>
                   </button>
@@ -285,30 +279,19 @@ export function ExpensesView({
               />
             </label>
 
-            <div className="grid grid-cols-2 gap-gutter-compact">
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  value={amountInput}
-                  onChange={(e) => setAmountInput(e.target.value)}
-                  placeholder="0,00"
-                  className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
-                />
-              </label>
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-dark-on-surface">Data</span>
-                <input
-                  type="text"
-                  maxLength={24}
-                  value={dateInput}
-                  onChange={(e) => setDateInput(e.target.value)}
-                  className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
-                />
-              </label>
-            </div>
+            <label className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.01"
+                min="0.01"
+                value={amountInput}
+                onChange={(e) => setAmountInput(e.target.value)}
+                placeholder="0,00"
+                className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
+              />
+            </label>
 
             {formError && (
               <p className="font-label text-label-sm text-dark-error text-center">{formError}</p>

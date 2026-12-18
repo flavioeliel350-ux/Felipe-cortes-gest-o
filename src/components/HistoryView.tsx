@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { CalendarDays, ChevronRight, X } from 'lucide-react';
-import {
-  formatBRL,
-  formatNumberPtBR,
-  TODAY_DATE_KEY,
-  TODAY_DISPLAY_LABEL,
-} from '../lib/types';
+import { formatBRL, formatNumberPtBR } from '../lib/types';
 
 export interface HistoryRowItem {
   id: string;
@@ -135,9 +130,7 @@ export function HistoryView({
                   <div className="flex flex-col gap-gutter-xs min-w-0">
                     <div className="flex items-center gap-gutter-xs">
                       <span className="font-label text-label-lg text-dark-on-surface">
-                        {row.isToday && row.dateKey === TODAY_DATE_KEY
-                          ? TODAY_DISPLAY_LABEL
-                          : row.label}
+                        {row.label}
                       </span>
                       {row.isToday && (
                         <span className="font-label text-label-sm text-dark-primary">

@@ -1,3 +1,5 @@
+import { getCurrentHHMM } from './dates';
+
 export type AppTab = 'today' | 'history' | 'expenses' | 'settings';
 
 export type ExpenseCategory =
@@ -23,7 +25,6 @@ export const VALIDATION_BOUNDS = {
   shopNameMaxLength: 80,
   dayLabelMaxLength: 40,
   descriptionMaxLength: 120,
-  dateLabelMaxLength: 24,
   monthLabelMaxLength: 32,
   notesMaxLength: 1000,
   maxRecentPrices: 3,
@@ -35,20 +36,7 @@ export const VALIDATION_BOUNDS = {
 export interface MonthOption {
   key: string;
   label: string;
-  shortMonth: string;
 }
-
-export const AVAILABLE_MONTHS: MonthOption[] = [
-  { key: '2026-10', label: 'Outubro 2026', shortMonth: 'Out' },
-  { key: '2026-11', label: 'Novembro 2026', shortMonth: 'Nov' },
-  { key: '2026-12', label: 'Dezembro 2026', shortMonth: 'Dez' },
-  { key: '2027-01', label: 'Janeiro 2027', shortMonth: 'Jan' },
-  { key: '2027-02', label: 'Fevereiro 2027', shortMonth: 'Fev' },
-];
-
-export const DEFAULT_MONTH_KEY = '2026-12';
-export const TODAY_DATE_KEY = '2026-12-18';
-export const TODAY_DISPLAY_LABEL = 'Sex, 18 Dez';
 
 export interface AppSettings {
   shopName: string;
@@ -73,6 +61,7 @@ export interface DaySummary {
   label: string;
   cutsCount: number;
   avgPrice: number;
+  subtotal: number;
 }
 
 export interface ExpenseEntry {
@@ -81,7 +70,6 @@ export interface ExpenseEntry {
   category: ExpenseCategory;
   description: string;
   amount: number;
-  dateLabel: string;
   createdAt: number;
 }
 
@@ -96,6 +84,7 @@ export interface ClosedMonth {
 }
 
 export interface LocalAppState {
+  lastActiveDateKey: string;
   settings: AppSettings;
   cuts: CutEntry[];
   daySummaries: DaySummary[];
@@ -118,13 +107,6 @@ export function formatNumberPtBR(value: number, decimals = 1): string {
   return safe.toFixed(decimals).replace('.', ',');
 }
 
-export function getCurrentHHMM(): string {
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  return `${hh}:${mm}`;
-}
-
 export function sanitizeTime(raw: string): string {
   const trimmed = raw.trim();
   if (VALIDATION_BOUNDS.timePattern.test(trimmed)) {
@@ -134,19 +116,4 @@ export function sanitizeTime(raw: string): string {
     }
   }
   return getCurrentHHMM();
-}
-
-export function getMonthLabel(monthKey: string): string {
-  return (
-    AVAILABLE_MONTHS.find((m) => m.key === monthKey)?.label ?? 'Dezembro 2026'
-  );
-}
-
-export function getMonthLowerName(monthKey: string): string {
-  const label = getMonthLabel(monthKey);
-  return label.split(' ')[0].toLowerCase();
-}
-
-export function getShortMonth(monthKey: string): string {
-  return AVAILABLE_MONTHS.find((m) => m.key === monthKey)?.shortMonth ?? 'Dez';
 }

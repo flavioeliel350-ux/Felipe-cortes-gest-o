@@ -7,15 +7,15 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { getCurrentHHMM } from '../lib/dates';
 import {
   formatBRL,
-  getCurrentHHMM,
-  TODAY_DISPLAY_LABEL,
   type CutEntry,
   type DaySummary,
 } from '../lib/types';
 
 interface TodayViewProps {
+  todayLabel: string;
   monthLabel: string;
   monthNetBalance: number;
   monthRevenue: number;
@@ -33,6 +33,7 @@ interface TodayViewProps {
 }
 
 export function TodayView({
+  todayLabel,
   monthLabel,
   monthNetBalance,
   monthRevenue,
@@ -106,7 +107,7 @@ export function TodayView({
       {/* Desktop page title */}
       <div className="hidden md:flex items-baseline justify-between gap-4">
         <h1 className="font-headline text-headline-lg text-dark-on-surface">
-          Hoje · {TODAY_DISPLAY_LABEL}
+          Hoje · {todayLabel}
         </h1>
         <span className="font-label text-label-sm text-dark-on-surface-variant">
           {monthLabel}
@@ -165,7 +166,7 @@ export function TodayView({
             <header className="flex items-center justify-between gap-gutter-sm">
               <div className="flex flex-col">
                 <h2 className="font-title text-title-md text-dark-on-surface">
-                  Hoje · {TODAY_DISPLAY_LABEL}
+                  Hoje · {todayLabel}
                 </h2>
                 <span className="font-label text-label-sm text-dark-on-surface-variant">
                   {defaultCutPrice > 0
@@ -369,7 +370,7 @@ export function TodayView({
                       </div>
                       <div className="flex items-center gap-gutter-xs shrink-0">
                         <span className="font-title text-title-md text-dark-primary tabular-nums whitespace-nowrap">
-                          {formatBRL(day.cutsCount * day.avgPrice)}
+                          {formatBRL(day.subtotal)}
                         </span>
                         <Pencil className="w-4 h-4 text-dark-on-surface-variant" aria-hidden="true" />
                       </div>

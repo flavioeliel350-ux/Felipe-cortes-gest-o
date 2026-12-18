@@ -1,0 +1,11 @@
+{
+	"appId": "com.francielix.cortecaixa",
+	"appName": "CorteCaixa",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"backgroundColor": "#131316"
+	}
+}

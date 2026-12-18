@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CorteCaixa</string>
+    <string name="title_activity_main">CorteCaixa</string>
+    <string name="package_name">com.francielix.cortecaixa</string>
+    <string name="custom_url_scheme">com.francielix.cortecaixa</string>
+</resources>

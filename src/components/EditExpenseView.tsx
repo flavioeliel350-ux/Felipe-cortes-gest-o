@@ -18,7 +18,6 @@ interface EditExpenseViewProps {
       category: ExpenseCategory;
       description: string;
       amount: number;
-      dateLabel: string;
     },
   ) => void;
   onDelete: (expenseId: string) => void;
@@ -34,12 +33,10 @@ export function EditExpenseView({
   const [category, setCategory] = useState<ExpenseCategory>(expense.category);
   const [description, setDescription] = useState(expense.description);
   const [amount, setAmount] = useState(expense.amount.toFixed(2));
-  const [dateLabel, setDateLabel] = useState(expense.dateLabel);
   const [feedback, setFeedback] = useState<{ text: string; isError: boolean } | null>(null);
 
   const previewAmount = Math.max(0, parseFloat(amount.replace(',', '.')) || 0);
   const previewDesc = description.trim() || category;
-  const previewDate = dateLabel.trim() || expense.dateLabel;
 
   function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -52,7 +49,6 @@ export function EditExpenseView({
       category,
       description: (description.trim() || category).slice(0, 120),
       amount: Math.round(numeric * 100) / 100,
-      dateLabel: (dateLabel.trim() || expense.dateLabel).slice(0, 24),
     });
     setFeedback({ text: 'Alterações salvas.', isError: false });
   }
@@ -98,7 +94,7 @@ export function EditExpenseView({
               {previewDesc}
             </span>
             <span className="font-label text-label-sm text-dark-on-surface-variant truncate">
-              {previewDate} · {category}
+              {category}
             </span>
           </div>
         </div>
@@ -150,30 +146,19 @@ export function EditExpenseView({
           />
         </label>
 
-        {/* Amount & Date */}
-        <div className="grid grid-cols-2 gap-gutter-compact">
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
-            <input
-              type="number"
-              step="0.01"
-              min="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
-            />
-          </label>
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md text-dark-on-surface">Data</span>
-            <input
-              type="text"
-              maxLength={24}
-              value={dateLabel}
-              onChange={(e) => setDateLabel(e.target.value)}
-              className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
-            />
-          </label>
-        </div>
+        {/* Amount */}
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.01"
+            min="0.01"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            className="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
+          />
+        </label>
 
         {/* Actions */}
         <footer className="flex flex-col gap-gutter-sm pt-gutter-xs">

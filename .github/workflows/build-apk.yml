@@ -1,0 +1,125 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Build CorteCaixa APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --legacy-peer-deps
+          fi
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Sync web build into Android project
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          chmod +x android/gradlew
+
+      - name: Verify Android launcher icons
+        run: |
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            for icon in ic_launcher.png ic_launcher_round.png ic_launcher_foreground.png; do
+              path="android/app/src/main/res/mipmap-${density}/${icon}"
+              if [ ! -s "$path" ]; then
+                echo "Missing or empty launcher icon: $path"
+                exit 1
+              fi
+            done
+          done
+          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:roundIcon="@mipmap/ic_launcher_round"' android/app/src/main/AndroidManifest.xml
+          echo "All Android launcher icons and manifest references verified."
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      # ------------------------------------------------------------------
+      # Optional: Release Signing via GitHub Secrets
+      # ------------------------------------------------------------------
+      # To build a signed release APK instead of (or alongside) the debug APK:
+      # 1. Generate a keystore locally:
+      #      keytool -genkey -v -keystore cortecaixa.jks -keyalg RSA -keysize 2048 -validity 10000 -alias cortecaixa
+      # 2. Base64-encode it:
+      #      base64 -w 0 cortecaixa.jks
+      # 3. Add these repository secrets (Settings > Secrets and variables > Actions):
+      #      - KEYSTORE_BASE64   : base64-encoded contents of cortecaixa.jks
+      #      - KEYSTORE_PASSWORD : keystore store password
+      #      - KEY_ALIAS         : key alias (e.g., cortecaixa)
+      #      - KEY_PASSWORD      : key password
+      # 4. Uncomment the two steps below and point the artifact/release path to:
+      #      android/app/build/outputs/apk/release/app-release.apk
+      #
+      # - name: Decode release keystore
+      #   env:
+      #     KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      #   run: echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.jks
+      #
+      # - name: Build signed release APK
+      #   working-directory: android
+      #   env:
+      #     KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      #     KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      #     KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      #   run: |
+      #     ./gradlew assembleRelease \
+      #       -Pandroid.injected.signing.store.file="$(pwd)/app/release.jks" \
+      #       -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+      #       -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+      #       -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CorteCaixa-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload APK to GitHub Release (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          generate_release_notes: true

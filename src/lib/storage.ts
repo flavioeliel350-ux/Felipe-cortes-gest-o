@@ -1,4 +1,10 @@
 import {
+  formatDayLabel,
+  getLocalDateKey,
+  isValidDateKey,
+  isValidMonthKey,
+} from './dates';
+import {
   EXPENSE_CATEGORIES,
   VALIDATION_BOUNDS,
   type ClosedMonth,
@@ -11,18 +17,21 @@ import {
 
 const STORAGE_KEY = 'navalhacaixa.localState.v1';
 
-export const EMPTY_APP_STATE: LocalAppState = {
-  settings: {
-    shopName: 'Felipe Cortes Barbearia',
-    defaultCutPrice: 0,
-    recentPrices: [],
-    notes: '',
-  },
-  cuts: [],
-  daySummaries: [],
-  expenses: [],
-  closedMonths: {},
-};
+export function createEmptyAppState(todayDateKey: string = getLocalDateKey()): LocalAppState {
+  return {
+    lastActiveDateKey: todayDateKey,
+    settings: {
+      shopName: 'Felipe Cortes Barbearia',
+      defaultCutPrice: 0,
+      recentPrices: [],
+      notes: '',
+    },
+    cuts: [],
+    daySummaries: [],
+    expenses: [],
+    closedMonths: {},
+  };
+}
 
 function isExpenseCategory(value: unknown): value is ExpenseCategory {
   return (
@@ -36,22 +45,29 @@ function toSafeNumber(value: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): n
   return Math.min(max, Math.max(min, value));
 }
 
+function roundCurrency(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 function sanitizeCut(raw: unknown): CutEntry | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Partial<CutEntry>;
   if (
     typeof item.id !== 'string' ||
-    typeof item.monthKey !== 'string' ||
-    typeof item.dateKey !== 'string' ||
-    typeof item.time !== 'string'
+    typeof item.time !== 'string' ||
+    !isValidDateKey(item.dateKey)
   ) {
     return null;
   }
-  const price = toSafeNumber(item.price, 0.01, VALIDATION_BOUNDS.maxCutPrice);
+  const monthKey = item.dateKey.slice(0, 7);
+  if (!isValidMonthKey(monthKey)) return null;
+  const price = roundCurrency(
+    toSafeNumber(item.price, 0.01, VALIDATION_BOUNDS.maxCutPrice),
+  );
   if (price <= 0) return null;
   return {
     id: item.id,
-    monthKey: item.monthKey,
+    monthKey,
     dateKey: item.dateKey,
     time: item.time,
     price,
@@ -62,23 +78,31 @@ function sanitizeCut(raw: unknown): CutEntry | null {
 function sanitizeDaySummary(raw: unknown): DaySummary | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Partial<DaySummary>;
-  if (
-    typeof item.id !== 'string' ||
-    typeof item.monthKey !== 'string' ||
-    typeof item.dateKey !== 'string' ||
-    typeof item.label !== 'string'
-  ) {
+  if (typeof item.id !== 'string' || !isValidDateKey(item.dateKey)) {
     return null;
   }
+  const cutsCount = Math.round(
+    toSafeNumber(item.cutsCount, 0, VALIDATION_BOUNDS.maxCutsPerDay),
+  );
+  // Drop empty zero-cut records to keep history strictly real
+  if (cutsCount <= 0) return null;
+  const monthKey = item.dateKey.slice(0, 7);
+  const avgPrice = roundCurrency(
+    toSafeNumber(item.avgPrice, 0, VALIDATION_BOUNDS.maxCutPrice),
+  );
+  const subtotal =
+    typeof item.subtotal === 'number' && Number.isFinite(item.subtotal) && item.subtotal >= 0
+      ? roundCurrency(item.subtotal)
+      : roundCurrency(cutsCount * avgPrice);
+
   return {
-    id: item.id,
-    monthKey: item.monthKey,
+    id: item.dateKey,
+    monthKey,
     dateKey: item.dateKey,
-    label: item.label.slice(0, VALIDATION_BOUNDS.dayLabelMaxLength),
-    cutsCount: Math.round(
-      toSafeNumber(item.cutsCount, 0, VALIDATION_BOUNDS.maxCutsPerDay),
-    ),
-    avgPrice: toSafeNumber(item.avgPrice, 0, VALIDATION_BOUNDS.maxCutPrice),
+    label: formatDayLabel(item.dateKey),
+    cutsCount,
+    avgPrice: cutsCount > 0 ? roundCurrency(subtotal / cutsCount) : 0,
+    subtotal,
   };
 }
 
@@ -87,14 +111,15 @@ function sanitizeExpense(raw: unknown): ExpenseEntry | null {
   const item = raw as Partial<ExpenseEntry>;
   if (
     typeof item.id !== 'string' ||
-    typeof item.monthKey !== 'string' ||
     typeof item.description !== 'string' ||
-    typeof item.dateLabel !== 'string' ||
+    !isValidMonthKey(item.monthKey) ||
     !isExpenseCategory(item.category)
   ) {
     return null;
   }
-  const amount = toSafeNumber(item.amount, 0.01, VALIDATION_BOUNDS.maxExpenseAmount);
+  const amount = roundCurrency(
+    toSafeNumber(item.amount, 0.01, VALIDATION_BOUNDS.maxExpenseAmount),
+  );
   if (amount <= 0) return null;
   return {
     id: item.id,
@@ -102,7 +127,6 @@ function sanitizeExpense(raw: unknown): ExpenseEntry | null {
     category: item.category,
     description: item.description.slice(0, VALIDATION_BOUNDS.descriptionMaxLength),
     amount,
-    dateLabel: item.dateLabel.slice(0, VALIDATION_BOUNDS.dateLabelMaxLength),
     createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
   };
 }
@@ -110,34 +134,115 @@ function sanitizeExpense(raw: unknown): ExpenseEntry | null {
 function sanitizeClosedMonth(raw: unknown): ClosedMonth | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Partial<ClosedMonth>;
-  if (typeof item.monthKey !== 'string' || typeof item.monthLabel !== 'string') {
+  if (!isValidMonthKey(item.monthKey) || typeof item.monthLabel !== 'string') {
     return null;
   }
+  const totalCuts = Math.round(toSafeNumber(item.totalCuts, 0, 50000));
+  const grossRevenue = roundCurrency(toSafeNumber(item.grossRevenue, 0, 10000000));
+  const totalExpenses = roundCurrency(toSafeNumber(item.totalExpenses, 0, 10000000));
+  const netBalance =
+    typeof item.netBalance === 'number' && Number.isFinite(item.netBalance)
+      ? roundCurrency(item.netBalance)
+      : roundCurrency(grossRevenue - totalExpenses);
+
+  // Drop empty/phantom closed snapshots with no activity
+  if (totalCuts === 0 && grossRevenue === 0 && totalExpenses === 0) {
+    return null;
+  }
+
   return {
     monthKey: item.monthKey,
     monthLabel: item.monthLabel.slice(0, VALIDATION_BOUNDS.monthLabelMaxLength),
-    totalCuts: toSafeNumber(item.totalCuts, 0, 50000),
-    grossRevenue: toSafeNumber(item.grossRevenue, 0, 10000000),
-    totalExpenses: toSafeNumber(item.totalExpenses, 0, 10000000),
-    netBalance:
-      typeof item.netBalance === 'number' && Number.isFinite(item.netBalance)
-        ? item.netBalance
-        : 0,
+    totalCuts,
+    grossRevenue,
+    totalExpenses,
+    netBalance,
     closedAt: typeof item.closedAt === 'number' ? item.closedAt : Date.now(),
   };
 }
 
-export function loadLocalState(): LocalAppState {
+/**
+ * Pure, idempotent rollover engine:
+ * Archives any logged cuts from past local dates (`dateKey < todayDateKey`)
+ * into `daySummaries` under their exact `YYYY-MM-DD` key, resetting the active
+ * `cuts` list strictly to `todayDateKey` while preserving user settings.
+ * Never fabricates empty days or phantom months.
+ */
+export function reconcileDayRollover(
+  state: LocalAppState,
+  todayDateKey: string,
+): LocalAppState {
+  const pastCuts = state.cuts.filter((c) => c.dateKey < todayDateKey);
+  if (pastCuts.length === 0 && state.lastActiveDateKey === todayDateKey) {
+    return state;
+  }
+
+  const remainingCuts = state.cuts.filter((c) => c.dateKey >= todayDateKey);
+  const summaryMap = new Map<string, DaySummary>();
+  for (const existing of state.daySummaries) {
+    if (existing.cutsCount > 0) {
+      summaryMap.set(existing.dateKey, existing);
+    }
+  }
+
+  // Group past cuts strictly by their real local dateKey
+  const pastByDate = new Map<string, CutEntry[]>();
+  for (const cut of pastCuts) {
+    const list = pastByDate.get(cut.dateKey) ?? [];
+    list.push(cut);
+    pastByDate.set(cut.dateKey, list);
+  }
+
+  for (const [dateKey, list] of pastByDate.entries()) {
+    if (list.length === 0) continue;
+    const addedSubtotal = roundCurrency(list.reduce((sum, c) => sum + c.price, 0));
+    const existing = summaryMap.get(dateKey);
+
+    if (existing) {
+      const mergedCount = existing.cutsCount + list.length;
+      const mergedSubtotal = roundCurrency(existing.subtotal + addedSubtotal);
+      summaryMap.set(dateKey, {
+        ...existing,
+        label: formatDayLabel(dateKey),
+        cutsCount: mergedCount,
+        subtotal: mergedSubtotal,
+        avgPrice: roundCurrency(mergedSubtotal / mergedCount),
+      });
+    } else {
+      summaryMap.set(dateKey, {
+        id: dateKey,
+        monthKey: dateKey.slice(0, 7),
+        dateKey,
+        label: formatDayLabel(dateKey),
+        cutsCount: list.length,
+        subtotal: addedSubtotal,
+        avgPrice: roundCurrency(addedSubtotal / list.length),
+      });
+    }
+  }
+
+  return {
+    ...state,
+    lastActiveDateKey: todayDateKey,
+    cuts: remainingCuts,
+    daySummaries: Array.from(summaryMap.values()).sort((a, b) =>
+      b.dateKey.localeCompare(a.dateKey),
+    ),
+  };
+}
+
+export function loadLocalState(todayDateKey: string = getLocalDateKey()): LocalAppState {
+  const empty = createEmptyAppState(todayDateKey);
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_APP_STATE;
+    if (!raw) return empty;
     const parsed = JSON.parse(raw) as Partial<LocalAppState>;
 
-    const rawSettings = parsed.settings ?? EMPTY_APP_STATE.settings;
+    const rawSettings = parsed.settings ?? empty.settings;
     const recentPrices = Array.isArray(rawSettings.recentPrices)
       ? rawSettings.recentPrices
           .filter((p): p is number => typeof p === 'number' && Number.isFinite(p) && p > 0)
-          .map((p) => Math.min(VALIDATION_BOUNDS.maxCutPrice, Math.round(p * 100) / 100))
+          .map((p) => Math.min(VALIDATION_BOUNDS.maxCutPrice, roundCurrency(p)))
           .slice(0, VALIDATION_BOUNDS.maxRecentPrices)
       : [];
 
@@ -145,20 +250,23 @@ export function loadLocalState(): LocalAppState {
     if (parsed.closedMonths && typeof parsed.closedMonths === 'object') {
       for (const [key, val] of Object.entries(parsed.closedMonths)) {
         const clean = sanitizeClosedMonth(val);
-        if (clean) closedMonths[key] = clean;
+        if (clean && key === clean.monthKey) {
+          closedMonths[key] = clean;
+        }
       }
     }
 
-    return {
+    const sanitized: LocalAppState = {
+      lastActiveDateKey: isValidDateKey(parsed.lastActiveDateKey)
+        ? parsed.lastActiveDateKey
+        : todayDateKey,
       settings: {
         shopName:
           typeof rawSettings.shopName === 'string' && rawSettings.shopName.trim()
             ? rawSettings.shopName.trim().slice(0, VALIDATION_BOUNDS.shopNameMaxLength)
-            : EMPTY_APP_STATE.settings.shopName,
-        defaultCutPrice: toSafeNumber(
-          rawSettings.defaultCutPrice,
-          0,
-          VALIDATION_BOUNDS.maxCutPrice,
+            : empty.settings.shopName,
+        defaultCutPrice: roundCurrency(
+          toSafeNumber(rawSettings.defaultCutPrice, 0, VALIDATION_BOUNDS.maxCutPrice),
         ),
         recentPrices,
         notes:
@@ -181,8 +289,10 @@ export function loadLocalState(): LocalAppState {
         : [],
       closedMonths,
     };
+
+    return reconcileDayRollover(sanitized, todayDateKey);
   } catch {
-    return EMPTY_APP_STATE;
+    return empty;
   }
 }
 

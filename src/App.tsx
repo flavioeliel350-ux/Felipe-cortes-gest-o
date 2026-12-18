@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { EditExpenseView } from './components/EditExpenseView';
 import { ExpensesView } from './components/ExpensesView';
@@ -6,73 +6,166 @@ import { HistoryView, type HistoryRowItem } from './components/HistoryView';
 import { MonthPickerSheet } from './components/MonthPickerSheet';
 import { SettingsView } from './components/SettingsView';
 import { TodayView } from './components/TodayView';
-import { loadLocalState, makeLocalId, saveLocalState } from './lib/storage';
 import {
-  DEFAULT_MONTH_KEY,
-  getMonthLabel,
+  formatDayLabel,
+  formatMonthLabel,
+  getLocalDateKey,
+  getLocalMonthKey,
+  isValidMonthKey,
+  msUntilNextLocalMidnight,
+} from './lib/dates';
+import {
+  loadLocalState,
+  makeLocalId,
+  reconcileDayRollover,
+  saveLocalState,
+} from './lib/storage';
+import {
   sanitizeTime,
-  TODAY_DATE_KEY,
-  TODAY_DISPLAY_LABEL,
   VALIDATION_BOUNDS,
   type AppTab,
   type CutEntry,
   type ExpenseCategory,
   type LocalAppState,
+  type MonthOption,
 } from './lib/types';
 
-function extractDayNumber(dateLabel: string): number {
-  const match = dateLabel.match(/\d{1,2}/);
-  return match ? parseInt(match[0], 10) : 0;
+function roundCurrency(value: number): number {
+  return Math.round(value * 100) / 100;
 }
 
 export default function App() {
-  const [state, setState] = useState<LocalAppState>(() => loadLocalState());
+  const [todayDateKey, setTodayDateKey] = useState<string>(() => getLocalDateKey());
+  const currentMonthKey = todayDateKey.slice(0, 7);
+
+  const [state, setState] = useState<LocalAppState>(() =>
+    loadLocalState(getLocalDateKey()),
+  );
   const [activeTab, setActiveTab] = useState<AppTab>('today');
-  const [selectedMonthKey, setSelectedMonthKey] = useState<string>(DEFAULT_MONTH_KEY);
+  const [selectedMonthKey, setSelectedMonthKey] = useState<string>(() =>
+    getLocalMonthKey(),
+  );
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [editingExpenseId, setEditingExpenseId] = useState<string | null>(null);
+
+  const prevMonthKeyRef = useRef(currentMonthKey);
 
   // Persist every change immediately to localStorage
   useEffect(() => {
     saveLocalState(state);
   }, [state]);
 
-  const monthLabel = getMonthLabel(selectedMonthKey);
+  // Real-clock rollover check (midnight, focus, visibilitychange, safety tick)
+  const checkCalendarRollover = useCallback(() => {
+    const liveDateKey = getLocalDateKey();
+    const liveMonthKey = liveDateKey.slice(0, 7);
+
+    setTodayDateKey((prev) => (prev === liveDateKey ? prev : liveDateKey));
+    setState((prev) => reconcileDayRollover(prev, liveDateKey));
+
+    if (prevMonthKeyRef.current !== liveMonthKey) {
+      const oldMonthKey = prevMonthKeyRef.current;
+      prevMonthKeyRef.current = liveMonthKey;
+      setSelectedMonthKey((prevSelected) =>
+        prevSelected === oldMonthKey ? liveMonthKey : prevSelected,
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    checkCalendarRollover();
+
+    let midnightTimer = window.setTimeout(function tick() {
+      checkCalendarRollover();
+      midnightTimer = window.setTimeout(tick, msUntilNextLocalMidnight());
+    }, msUntilNextLocalMidnight());
+
+    const handleFocus = () => checkCalendarRollover();
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        checkCalendarRollover();
+      }
+    };
+    const safetyInterval = window.setInterval(checkCalendarRollover, 60_000);
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.clearTimeout(midnightTimer);
+      window.clearInterval(safetyInterval);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [checkCalendarRollover]);
+
+  // Only expose real recorded months + current real local month
+  const availableMonths: MonthOption[] = useMemo(() => {
+    const keys = new Set<string>([currentMonthKey]);
+    for (const c of state.cuts) {
+      if (isValidMonthKey(c.monthKey)) keys.add(c.monthKey);
+    }
+    for (const d of state.daySummaries) {
+      if (d.cutsCount > 0 && isValidMonthKey(d.monthKey)) keys.add(d.monthKey);
+    }
+    for (const e of state.expenses) {
+      if (isValidMonthKey(e.monthKey)) keys.add(e.monthKey);
+    }
+    for (const key of Object.keys(state.closedMonths)) {
+      if (isValidMonthKey(key)) keys.add(key);
+    }
+
+    return Array.from(keys)
+      .sort((a, b) => b.localeCompare(a))
+      .map((key) => ({ key, label: formatMonthLabel(key) }));
+  }, [currentMonthKey, state.cuts, state.daySummaries, state.expenses, state.closedMonths]);
+
+  // Guard selectedMonthKey so it always stays valid inside availableMonths
+  const activeMonthKey = useMemo(() => {
+    if (availableMonths.some((m) => m.key === selectedMonthKey)) {
+      return selectedMonthKey;
+    }
+    return currentMonthKey;
+  }, [availableMonths, selectedMonthKey, currentMonthKey]);
+
+  const monthLabel = formatMonthLabel(activeMonthKey);
+  const todayLabel = formatDayLabel(todayDateKey);
   const { settings } = state;
 
   const monthCuts = useMemo(() => {
     return state.cuts
-      .filter((c) => c.monthKey === selectedMonthKey)
+      .filter((c) => c.monthKey === activeMonthKey)
       .sort((a, b) => {
         if (a.dateKey !== b.dateKey) return b.dateKey.localeCompare(a.dateKey);
         if (a.time !== b.time) return b.time.localeCompare(a.time);
         return b.createdAt - a.createdAt;
       });
-  }, [state.cuts, selectedMonthKey]);
+  }, [state.cuts, activeMonthKey]);
 
   const monthDaySummaries = useMemo(() => {
     return state.daySummaries
-      .filter((d) => d.monthKey === selectedMonthKey)
+      .filter((d) => d.monthKey === activeMonthKey && d.cutsCount > 0)
       .sort((a, b) => b.dateKey.localeCompare(a.dateKey));
-  }, [state.daySummaries, selectedMonthKey]);
+  }, [state.daySummaries, activeMonthKey]);
 
   const monthExpensesList = useMemo(() => {
     return state.expenses
-      .filter((e) => e.monthKey === selectedMonthKey)
+      .filter((e) => e.monthKey === activeMonthKey)
+      .sort((a, b) => b.createdAt - a.createdAt);
+  }, [state.expenses, activeMonthKey]);
+
+  // Active "Today" cuts strictly match the device's real local dateKey
+  const todayCuts = useMemo(() => {
+    return state.cuts
+      .filter((c) => c.dateKey === todayDateKey)
       .sort((a, b) => {
-        const dayDiff = extractDayNumber(b.dateLabel) - extractDayNumber(a.dateLabel);
-        if (dayDiff !== 0) return dayDiff;
+        if (a.time !== b.time) return b.time.localeCompare(a.time);
         return b.createdAt - a.createdAt;
       });
-  }, [state.expenses, selectedMonthKey]);
-
-  const todayCuts = useMemo(() => {
-    if (selectedMonthKey !== DEFAULT_MONTH_KEY) return monthCuts;
-    return monthCuts.filter((c) => c.dateKey === TODAY_DATE_KEY);
-  }, [monthCuts, selectedMonthKey]);
+  }, [state.cuts, todayDateKey]);
 
   const todaySubtotal = useMemo(
-    () => todayCuts.reduce((sum, c) => sum + c.price, 0),
+    () => roundCurrency(todayCuts.reduce((sum, c) => sum + c.price, 0)),
     [todayCuts],
   );
 
@@ -83,11 +176,11 @@ export default function App() {
       map.set(day.dateKey, {
         id: day.id,
         dateKey: day.dateKey,
-        label: day.label,
+        label: formatDayLabel(day.dateKey),
         cutsCount: day.cutsCount,
         avgPrice: day.avgPrice,
-        revenue: day.cutsCount * day.avgPrice,
-        isToday: day.dateKey === TODAY_DATE_KEY,
+        revenue: day.subtotal,
+        isToday: day.dateKey === todayDateKey,
       });
     }
 
@@ -99,21 +192,23 @@ export default function App() {
     }
 
     for (const [dateKey, list] of cutsByDate.entries()) {
-      const rev = list.reduce((s, c) => s + c.price, 0);
-      const avg = list.length > 0 ? rev / list.length : 0;
+      const existing = map.get(dateKey);
+      const liveRev = roundCurrency(list.reduce((s, c) => s + c.price, 0));
+      const totalCount = (existing?.cutsCount ?? 0) + list.length;
+      const totalRev = roundCurrency((existing?.revenue ?? 0) + liveRev);
       map.set(dateKey, {
         id: dateKey,
         dateKey,
-        label: dateKey === TODAY_DATE_KEY ? TODAY_DISPLAY_LABEL : dateKey,
-        cutsCount: list.length,
-        avgPrice: avg,
-        revenue: rev,
-        isToday: dateKey === TODAY_DATE_KEY,
+        label: formatDayLabel(dateKey),
+        cutsCount: totalCount,
+        avgPrice: totalCount > 0 ? roundCurrency(totalRev / totalCount) : 0,
+        revenue: totalRev,
+        isToday: dateKey === todayDateKey,
       });
     }
 
     return Array.from(map.values()).sort((a, b) => b.dateKey.localeCompare(a.dateKey));
-  }, [monthDaySummaries, monthCuts]);
+  }, [monthDaySummaries, monthCuts, todayDateKey]);
 
   const monthTotalCuts = useMemo(
     () => historyRows.reduce((sum, r) => sum + r.cutsCount, 0),
@@ -121,22 +216,22 @@ export default function App() {
   );
 
   const monthRevenue = useMemo(
-    () => historyRows.reduce((sum, r) => sum + r.revenue, 0),
+    () => roundCurrency(historyRows.reduce((sum, r) => sum + r.revenue, 0)),
     [historyRows],
   );
 
   const monthExpenses = useMemo(
-    () => monthExpensesList.reduce((sum, e) => sum + e.amount, 0),
+    () => roundCurrency(monthExpensesList.reduce((sum, e) => sum + e.amount, 0)),
     [monthExpensesList],
   );
 
-  const monthNetBalance = monthRevenue - monthExpenses;
+  const monthNetBalance = roundCurrency(monthRevenue - monthExpenses);
   const workingDaysCount = historyRows.filter((r) => r.cutsCount > 0).length;
   const avgPerDay = workingDaysCount > 0 ? monthTotalCuts / workingDaysCount : 0;
 
   const recentDays = useMemo(
-    () => monthDaySummaries.filter((d) => d.dateKey !== TODAY_DATE_KEY),
-    [monthDaySummaries],
+    () => monthDaySummaries.filter((d) => d.dateKey !== todayDateKey),
+    [monthDaySummaries, todayDateKey],
   );
 
   const activeEditingExpense = useMemo(
@@ -144,48 +239,55 @@ export default function App() {
     [monthExpensesList, editingExpenseId],
   );
 
-  const closedMonth = state.closedMonths[selectedMonthKey] ?? null;
+  const closedMonth = state.closedMonths[activeMonthKey] ?? null;
 
   // Handlers
   function handleAddCut(price: number, time: string) {
+    // Always sync dateKey right at write time so midnight loggers hit the exact real day
+    const liveDateKey = getLocalDateKey();
+    const liveMonthKey = liveDateKey.slice(0, 7);
     const normalizedPrice = Math.min(
       VALIDATION_BOUNDS.maxCutPrice,
-      Math.max(0.01, Math.round(price * 100) / 100),
+      Math.max(0.01, roundCurrency(price)),
     );
     const safeTime = sanitizeTime(time);
-    const dateKey =
-      selectedMonthKey === DEFAULT_MONTH_KEY
-        ? TODAY_DATE_KEY
-        : `${selectedMonthKey}-18`;
 
     const newCut: CutEntry = {
       id: makeLocalId('cut'),
-      monthKey: selectedMonthKey,
-      dateKey,
+      monthKey: liveMonthKey,
+      dateKey: liveDateKey,
       time: safeTime,
       price: normalizedPrice,
       createdAt: Date.now(),
     };
 
+    if (liveDateKey !== todayDateKey) {
+      setTodayDateKey(liveDateKey);
+    }
+    if (activeMonthKey !== liveMonthKey) {
+      setSelectedMonthKey(liveMonthKey);
+    }
+
     setState((prev) => {
+      const reconciled = reconcileDayRollover(prev, liveDateKey);
       const nextRecent = [
         normalizedPrice,
-        ...prev.settings.recentPrices.filter(
+        ...reconciled.settings.recentPrices.filter(
           (p) => Math.round(p * 100) !== Math.round(normalizedPrice * 100),
         ),
       ].slice(0, VALIDATION_BOUNDS.maxRecentPrices);
 
       return {
-        ...prev,
+        ...reconciled,
         settings: {
-          ...prev.settings,
+          ...reconciled.settings,
           defaultCutPrice:
-            prev.settings.defaultCutPrice > 0
-              ? prev.settings.defaultCutPrice
+            reconciled.settings.defaultCutPrice > 0
+              ? reconciled.settings.defaultCutPrice
               : normalizedPrice,
           recentPrices: nextRecent,
         },
-        cuts: [newCut, ...prev.cuts],
+        cuts: [newCut, ...reconciled.cuts],
       };
     });
   }
@@ -194,7 +296,7 @@ export default function App() {
     const safeTime = sanitizeTime(time);
     const normalizedPrice = Math.min(
       VALIDATION_BOUNDS.maxCutPrice,
-      Math.max(0.01, Math.round(price * 100) / 100),
+      Math.max(0.01, roundCurrency(price)),
     );
     setState((prev) => ({
       ...prev,
@@ -213,7 +315,7 @@ export default function App() {
 
   function handleUpdateDaySummary(
     dateKey: string,
-    label: string,
+    _label: string,
     cutsCount: number,
     avgPrice: number,
   ) {
@@ -221,14 +323,27 @@ export default function App() {
       VALIDATION_BOUNDS.maxCutsPerDay,
       Math.max(0, Math.round(cutsCount)),
     );
-    const safeAvg = Math.min(VALIDATION_BOUNDS.maxCutPrice, Math.max(0, avgPrice));
+    const safeAvg = Math.min(VALIDATION_BOUNDS.maxCutPrice, Math.max(0, roundCurrency(avgPrice)));
 
     setState((prev) => {
+      if (safeCount <= 0) {
+        return {
+          ...prev,
+          daySummaries: prev.daySummaries.filter((d) => d.dateKey !== dateKey),
+        };
+      }
+      const nextSubtotal = roundCurrency(safeCount * safeAvg);
       const exists = prev.daySummaries.some((d) => d.dateKey === dateKey);
       const nextSummaries = exists
         ? prev.daySummaries.map((d) =>
             d.dateKey === dateKey
-              ? { ...d, cutsCount: safeCount, avgPrice: safeAvg }
+              ? {
+                  ...d,
+                  label: formatDayLabel(dateKey),
+                  cutsCount: safeCount,
+                  avgPrice: safeAvg,
+                  subtotal: nextSubtotal,
+                }
               : d,
           )
         : [
@@ -237,9 +352,10 @@ export default function App() {
               id: dateKey,
               monthKey: dateKey.slice(0, 7),
               dateKey,
-              label: label.slice(0, VALIDATION_BOUNDS.dayLabelMaxLength),
+              label: formatDayLabel(dateKey),
               cutsCount: safeCount,
               avgPrice: safeAvg,
+              subtotal: nextSubtotal,
             },
           ];
       return { ...prev, daySummaries: nextSummaries };
@@ -250,18 +366,16 @@ export default function App() {
     category: ExpenseCategory;
     description: string;
     amount: number;
-    dateLabel: string;
   }) {
     const newExpense = {
       id: makeLocalId('exp'),
-      monthKey: selectedMonthKey,
+      monthKey: activeMonthKey,
       category: payload.category,
       description: payload.description.slice(0, VALIDATION_BOUNDS.descriptionMaxLength),
       amount: Math.min(
         VALIDATION_BOUNDS.maxExpenseAmount,
-        Math.max(0.01, Math.round(payload.amount * 100) / 100),
+        Math.max(0.01, roundCurrency(payload.amount)),
       ),
-      dateLabel: payload.dateLabel.slice(0, VALIDATION_BOUNDS.dateLabelMaxLength),
       createdAt: Date.now(),
     };
     setState((prev) => ({
@@ -276,12 +390,11 @@ export default function App() {
       category: ExpenseCategory;
       description: string;
       amount: number;
-      dateLabel: string;
     },
   ) {
     const normalizedAmount = Math.min(
       VALIDATION_BOUNDS.maxExpenseAmount,
-      Math.max(0.01, Math.round(payload.amount * 100) / 100),
+      Math.max(0.01, roundCurrency(payload.amount)),
     );
     setState((prev) => ({
       ...prev,
@@ -292,7 +405,6 @@ export default function App() {
               category: payload.category,
               description: payload.description.slice(0, VALIDATION_BOUNDS.descriptionMaxLength),
               amount: normalizedAmount,
-              dateLabel: payload.dateLabel.slice(0, VALIDATION_BOUNDS.dateLabelMaxLength),
             }
           : e,
       ),
@@ -310,18 +422,18 @@ export default function App() {
   }
 
   function handleCloseMonth() {
-    if (state.closedMonths[selectedMonthKey]) return;
+    if (state.closedMonths[activeMonthKey]) return;
     setState((prev) => ({
       ...prev,
       closedMonths: {
         ...prev.closedMonths,
-        [selectedMonthKey]: {
-          monthKey: selectedMonthKey,
+        [activeMonthKey]: {
+          monthKey: activeMonthKey,
           monthLabel: monthLabel.slice(0, VALIDATION_BOUNDS.monthLabelMaxLength),
           totalCuts: monthTotalCuts,
-          grossRevenue: Math.round(monthRevenue * 100) / 100,
-          totalExpenses: Math.round(monthExpenses * 100) / 100,
-          netBalance: Math.round(monthNetBalance * 100) / 100,
+          grossRevenue: monthRevenue,
+          totalExpenses: monthExpenses,
+          netBalance: monthNetBalance,
           closedAt: Date.now(),
         },
       },
@@ -338,7 +450,7 @@ export default function App() {
   }
 
   function handleUpdateDefaultPrice(price: number) {
-    const safe = Math.min(VALIDATION_BOUNDS.maxCutPrice, Math.max(0, price));
+    const safe = Math.min(VALIDATION_BOUNDS.maxCutPrice, Math.max(0, roundCurrency(price)));
     setState((prev) => ({
       ...prev,
       settings: { ...prev.settings, defaultCutPrice: safe },
@@ -374,6 +486,7 @@ export default function App() {
       >
         {activeTab === 'today' && (
           <TodayView
+            todayLabel={todayLabel}
             monthLabel={monthLabel}
             monthNetBalance={monthNetBalance}
             monthRevenue={monthRevenue}
@@ -405,7 +518,7 @@ export default function App() {
 
         {activeTab === 'expenses' && !activeEditingExpense && (
           <ExpensesView
-            monthKey={selectedMonthKey}
+            monthKey={activeMonthKey}
             revenue={monthRevenue}
             expenses={monthExpensesList}
             onAddExpense={handleAddExpense}
@@ -429,7 +542,7 @@ export default function App() {
             shopName={settings.shopName}
             defaultCutPrice={settings.defaultCutPrice}
             notes={settings.notes}
-            monthKey={selectedMonthKey}
+            monthKey={activeMonthKey}
             monthLabel={monthLabel}
             totalCuts={monthTotalCuts}
             grossRevenue={monthRevenue}
@@ -446,7 +559,8 @@ export default function App() {
 
       <MonthPickerSheet
         open={monthPickerOpen}
-        selectedMonthKey={selectedMonthKey}
+        months={availableMonths}
+        selectedMonthKey={activeMonthKey}
         onSelect={(key) => {
           setSelectedMonthKey(key);
           setEditingExpenseId(null);

@@ -1,8 +1,9 @@
 import { Check, X } from 'lucide-react';
-import { AVAILABLE_MONTHS } from '../lib/types';
+import type { MonthOption } from '../lib/types';
 
 interface MonthPickerSheetProps {
   open: boolean;
+  months: MonthOption[];
   selectedMonthKey: string;
   onSelect: (monthKey: string) => void;
   onClose: () => void;
@@ -10,6 +11,7 @@ interface MonthPickerSheetProps {
 
 export function MonthPickerSheet({
   open,
+  months,
   selectedMonthKey,
   onSelect,
   onClose,
@@ -41,7 +43,7 @@ export function MonthPickerSheet({
         </div>
 
         <ul className="divide-y divide-dark-outline-variant border border-dark-outline-variant rounded-md overflow-hidden bg-dark-surface">
-          {AVAILABLE_MONTHS.map((month) => {
+          {months.map((month) => {
             const isActive = month.key === selectedMonthKey;
             return (
               <li key={month.key}>
