@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje · NavalhaCaixa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f0e8b2eda1a605c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#131316',
+        'matte-surface': '#1B1B1E',
+        'charcoal-border': '#303033',
+        'off-white-ink': '#E4E1E6',
+        'soft-grey': '#ACAAAE',
+        'brushed-gold': '#F2CA50',
+        'brushed-brass': '#D4AF37',
+        'amber-brass': '#A16207',
+        'emerald-mint': '#79DB8D',
+        'crimson-soft': '#FFB4AB',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C5FFCA',
+        'light-on-primary-container': '#003916',
+        'light-surface': '#F7F6F3',
+        'light-on-surface': '#18181B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F3F0F4',
+        'light-on-surface-variant': '#707079',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-brass': '#A16207',
+        'light-on-brass': '#FFFFFF',
+        'light-brass-container': '#FFEEE0',
+        'light-on-brass-container': '#492900',
+        'dark-primary': '#F2CA50',
+        'dark-on-primary': '#3C2F00',
+        'dark-primary-container': '#3C2F00',
+        'dark-on-primary-container': '#FFE088',
+        'dark-surface': '#131316',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-on-surface-variant': '#ACAAAE',
+        'dark-outline': '#929094',
+        'dark-outline-variant': '#303033',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-brass': '#D4AF37',
+        'dark-on-brass': '#241A00',
+        'dark-brass-container': '#3C2F00',
+        'dark-on-brass-container': '#FFE088',
+        'dark-emerald': '#79DB8D',
+        'dark-on-emerald': '#003916',
+        'dark-emerald-container': '#005323',
+        'dark-on-emerald-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-compact': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['41px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col border-x border-dark-outline-variant">
+
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-compact flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">Felipe Cortes Barbearia</span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Dezembro 2026</span>
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+
+      <!-- Hero KPI Card: Monthly Net Balance -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Resumo financeiro do mês" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-compact">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Saldo líquido do mês</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">120 cortes</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <p id="hero-net-balance" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-primary tabular-nums">R$ 3.020,00</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-compact pt-gutter-sm border-t border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Receita</span>
+            <span id="hero-revenue" data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">R$ 4.200,00</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Despesas</span>
+            <span id="hero-expenses" data-design-text-token="title-md" class="font-title text-title-md text-dark-error tabular-nums">R$ 1.180,00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-Select & Custom Cut Logger -->
+      <!-- COMPONENT: card-action -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" aria-label="Registro rápido de cortes" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Hoje · Sex, 18 Dez</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Informe ou escolha o valor do serviço</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+          </span>
+        </header>
+
+        <!-- Custom Price Input + Dynamic Recent Value Pills -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="custom-cut-price" class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Valor do corte (R$)</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-compact font-label text-label-lg text-dark-on-surface-variant">R$</span>
+                <input id="custom-cut-price" type="number" inputmode="decimal" step="0.01" min="0" value="35.00" placeholder="35,00" class="w-full min-h-[48px] pl-gutter-xl pr-gutter-compact py-gutter-sm rounded bg-dark-surface border border-dark-outline-variant font-headline text-headline-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Last 3 Custom Values (Dynamic Interactive Pills) -->
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs flex-wrap" aria-label="Últimos valores utilizados">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant shrink-0">Recentes:</span>
+              <div id="recent-values-pills" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" data-recent-price="45" class="btn-recent-pill inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface border border-dark-outline-variant text-dark-primary font-label text-label-sm tabular-nums hover:border-dark-primary active:scale-[0.97] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">R$ 45,00</button>
+                <button type="button" data-recent-price="35" class="btn-recent-pill inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface border border-dark-outline-variant text-dark-primary font-label text-label-sm tabular-nums hover:border-dark-primary active:scale-[0.97] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">R$ 35,00</button>
+                <button type="button" data-recent-price="25" class="btn-recent-pill inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface border border-dark-outline-variant text-dark-primary font-label text-label-sm tabular-nums hover:border-dark-primary active:scale-[0.97] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">R$ 25,00</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-add-custom-cut" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-compact rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 active:scale-[0.99] transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Adicionar corte</span>
+          </button>
+          <p id="custom-cut-feedback" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-dark-brass text-center"></p>
+        </div>
+
+        <!-- Automated Midnight Closure Indicator -->
+        <div class="flex items-center justify-center gap-gutter-xs pt-gutter-sm border-t border-dark-outline-variant text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-body-lg text-dark-brass" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Fechamento automático diário à meia-noite</span>
+        </div>
+      </section>
+
+      <!-- Today's Logged Cuts List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Cortes registrados hoje">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Cortes de hoje</h2>
+          <span id="today-cuts-count" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">8 registros</span>
+        </div>
+
+        <!-- COMPONENT: list-trailing-action -->
+        <ul id="today-cuts-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md divide-y divide-dark-outline-variant">
+          <li data-price="45" data-time="18:10" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">18:10</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 45,00</span>
+              <button type="button" aria-label="Editar corte das 18:10" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 18:10" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="17:25" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">17:25</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 17:25" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 17:25" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="16:40" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">16:40</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 16:40" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 16:40" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="15:55" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">15:55</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 15:55" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 15:55" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="14:30" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">14:30</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 14:30" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 14:30" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="13:15" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">13:15</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 13:15" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 13:15" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="35" data-time="11:20" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">11:20</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 35,00</span>
+              <button type="button" aria-label="Editar corte das 11:20" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 11:20" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-price="25" data-time="10:05" class="today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]">
+            <div class="flex items-center gap-gutter-compact min-w-0">
+              <span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums">10:05</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums">R$ 25,00</span>
+              <button type="button" aria-label="Editar corte das 10:05" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Remover corte das 10:05" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Days List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Dias recentes">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Dias recentes</h2>
+          <a href="../history/Historico.html" data-design-text-token="label-md" class="font-label text-label-md text-dark-primary hover:underline">Ver mês todo</a>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md divide-y divide-dark-outline-variant">
+          <li>
+            <a href="../history/Historico.html" class="flex items-center justify-between px-card-pad py-gutter-compact min-h-[56px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Qui, 17 Dez</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">9 cortes · R$ 35,00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">R$ 315,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">edit</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="../history/Historico.html" class="flex items-center justify-between px-card-pad py-gutter-compact min-h-[56px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Qua, 16 Dez</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">7 cortes · R$ 35,00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">R$ 245,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">edit</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="../history/Historico.html" class="flex items-center justify-between px-card-pad py-gutter-compact min-h-[56px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Ter, 15 Dez</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">10 cortes · R$ 35,00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">R$ 350,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">edit</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar (Shared Shell) -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../today/Hoje.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/Historico.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+          </a>
+        </li>
+        <li>
+          <a href="../expenses/Despesas.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Despesas</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Ajustes.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ajustes</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Edit Logged Cut Bottom Sheet Modal -->
+    <div id="edit-cut-modal" hidden class="fixed inset-0 z-40 bg-matte-black/70 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-dark-surface-container-low rounded-t-xl border-t border-dark-outline-variant p-card-pad flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Editar corte registrado</h3>
+          <button id="btn-close-cut-modal" type="button" aria-label="Fechar" class="w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-compact">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Horário</span>
+            <input id="modal-cut-time" type="text" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
+            <input id="modal-cut-price" type="number" step="0.01" min="0" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          </label>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="btn-save-cut-edit" type="button" class="w-full min-h-[48px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Salvar alteração</span>
+          </button>
+          <button id="btn-delete-cut-modal" type="button" class="w-full min-h-[44px] rounded bg-dark-error-container border border-dark-error/40 text-dark-error font-label text-label-md">
+            <span data-design-text-token="label-md">Remover corte</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const customPriceInput = document.getElementById('custom-cut-price');
+      const btnAddCustom = document.getElementById('btn-add-custom-cut');
+      const customFeedback = document.getElementById('custom-cut-feedback');
+      const recentPillsContainer = document.getElementById('recent-values-pills');
+      const cutsList = document.getElementById('today-cuts-list');
+      const cutsCountLabel = document.getElementById('today-cuts-count');
+
+      let recentPrices = [45, 35, 25];
+
+      const editModal = document.getElementById('edit-cut-modal');
+      const modalTime = document.getElementById('modal-cut-time');
+      const modalPrice = document.getElementById('modal-cut-price');
+      let activeCutItem = null;
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function nowTime() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function syncFromList() {
+        const items = cutsList.querySelectorAll('.today-cut-item');
+        cutsCountLabel.textContent = items.length + (items.length === 1 ? ' registro' : ' registros');
+      }
+
+      function renderRecentPills() {
+        recentPillsContainer.innerHTML = '';
+        recentPrices.slice(0, 3).forEach(function (price) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.recentPrice = price.toFixed(2);
+          btn.className = 'btn-recent-pill inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface border border-dark-outline-variant text-dark-primary font-label text-label-sm tabular-nums hover:border-dark-primary active:scale-[0.97] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary';
+          btn.textContent = formatBRL(price);
+          recentPillsContainer.appendChild(btn);
+        });
+      }
+
+      function pushRecentPrice(price) {
+        const normalized = Math.round(price * 100) / 100;
+        recentPrices = [normalized].concat(
+          recentPrices.filter(function (p) { return Math.round(p * 100) / 100 !== normalized; })
+        ).slice(0, 3);
+        renderRecentPills();
+      }
+
+      function createCutRow(time, price) {
+        const li = document.createElement('li');
+        li.dataset.price = price.toFixed(2);
+        li.dataset.time = time;
+        li.className = 'today-cut-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[56px]';
+        li.innerHTML =
+          '<div class="flex items-center gap-gutter-compact min-w-0">' +
+            '<span class="w-8 h-8 rounded-full bg-dark-brass-container text-dark-brass flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>' +
+            '</span>' +
+            '<div class="flex flex-col min-w-0">' +
+              '<span data-design-text-token="label-lg" class="cut-time font-label text-label-lg text-dark-on-surface tabular-nums"></span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Serviço registrado</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-xs shrink-0">' +
+            '<span data-design-text-token="title-md" class="cut-price font-title text-title-md text-dark-primary tabular-nums"></span>' +
+            '<button type="button" aria-label="Editar corte" class="btn-edit-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary hover:bg-dark-surface transition-colors duration-state-change">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>' +
+            '</button>' +
+            '<button type="button" aria-label="Remover corte" class="btn-delete-cut w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+            '</button>' +
+          '</div>';
+        li.querySelector('.cut-time').textContent = time;
+        li.querySelector('.cut-price').textContent = formatBRL(price);
+        return li;
+      }
+
+      function addCut(price) {
+        if (price <= 0) return;
+        const time = nowTime();
+        cutsList.prepend(createCutRow(time, price));
+        syncFromList();
+        pushRecentPrice(price);
+        customFeedback.textContent = 'Corte de ' + formatBRL(price) + ' adicionado às ' + time + '.';
+        customFeedback.hidden = false;
+      }
+
+      recentPillsContainer.addEventListener('click', function (e) {
+        const pill = e.target.closest('.btn-recent-pill');
+        if (!pill) return;
+        const price = parseFloat(pill.dataset.recentPrice || '0') || 0;
+        if (price > 0) {
+          customPriceInput.value = price.toFixed(2);
+          customPriceInput.focus();
+        }
+      });
+
+      btnAddCustom.addEventListener('click', function () {
+        const price = Math.max(0, parseFloat(customPriceInput.value || '0') || 0);
+        addCut(price);
+      });
+
+      cutsList.addEventListener('click', function (e) {
+        const delBtn = e.target.closest('.btn-delete-cut');
+        if (delBtn) {
+          const item = delBtn.closest('.today-cut-item');
+          if (item) {
+            item.remove();
+            syncFromList();
+          }
+          return;
+        }
+        const editBtn = e.target.closest('.btn-edit-cut');
+        if (editBtn) {
+          activeCutItem = editBtn.closest('.today-cut-item');
+          if (activeCutItem) {
+            modalTime.value = activeCutItem.dataset.time || '';
+            modalPrice.value = parseFloat(activeCutItem.dataset.price || '35').toFixed(2);
+            editModal.hidden = false;
+          }
+        }
+      });
+
+      document.getElementById('btn-close-cut-modal').addEventListener('click', function () {
+        editModal.hidden = true;
+      });
+
+      document.getElementById('btn-save-cut-edit').addEventListener('click', function () {
+        if (!activeCutItem) return;
+        const newTime = modalTime.value.trim() || nowTime();
+        const newPrice = Math.max(0, parseFloat(modalPrice.value || '0') || 0);
+        activeCutItem.dataset.time = newTime;
+        activeCutItem.dataset.price = newPrice.toFixed(2);
+        activeCutItem.querySelector('.cut-time').textContent = newTime;
+        activeCutItem.querySelector('.cut-price').textContent = formatBRL(newPrice);
+        editModal.hidden = true;
+        syncFromList();
+      });
+
+      document.getElementById('btn-delete-cut-modal').addEventListener('click', function () {
+        if (!activeCutItem) return;
+        activeCutItem.remove();
+        activeCutItem = null;
+        editModal.hidden = true;
+        syncFromList();
+      });
+    })();
+  </script>
+
+
+</body></html>

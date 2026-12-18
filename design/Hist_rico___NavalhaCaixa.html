@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico · NavalhaCaixa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f0e8b2eda1a605c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#131316',
+        'matte-surface': '#1B1B1E',
+        'charcoal-border': '#303033',
+        'off-white-ink': '#E4E1E6',
+        'soft-grey': '#ACAAAE',
+        'brushed-gold': '#F2CA50',
+        'brushed-brass': '#D4AF37',
+        'amber-brass': '#A16207',
+        'emerald-mint': '#79DB8D',
+        'crimson-soft': '#FFB4AB',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C5FFCA',
+        'light-on-primary-container': '#003916',
+        'light-surface': '#F7F6F3',
+        'light-on-surface': '#18181B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F3F0F4',
+        'light-on-surface-variant': '#707079',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-brass': '#A16207',
+        'light-on-brass': '#FFFFFF',
+        'light-brass-container': '#FFEEE0',
+        'light-on-brass-container': '#492900',
+        'dark-primary': '#F2CA50',
+        'dark-on-primary': '#3C2F00',
+        'dark-primary-container': '#3C2F00',
+        'dark-on-primary-container': '#FFE088',
+        'dark-surface': '#131316',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-on-surface-variant': '#ACAAAE',
+        'dark-outline': '#929094',
+        'dark-outline-variant': '#303033',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-brass': '#D4AF37',
+        'dark-on-brass': '#241A00',
+        'dark-brass-container': '#3C2F00',
+        'dark-on-brass-container': '#FFE088',
+        'dark-emerald': '#79DB8D',
+        'dark-on-emerald': '#003916',
+        'dark-emerald-container': '#005323',
+        'dark-on-emerald-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-compact': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['41px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col border-x border-dark-outline-variant">
+
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-compact flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">Felipe Cortes Barbearia</span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Dezembro 2026</span>
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Histórico do mês</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">15 dias úteis</span>
+      </div>
+
+      <!-- Summary Strip -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Resumo mensal de cortes" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad grid grid-cols-3 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Total cortes</span>
+          <span id="summary-total-cuts" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">120</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs border-l border-dark-outline-variant pl-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Média/dia</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">8,0</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs border-l border-dark-outline-variant pl-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Receita bruta</span>
+          <span id="summary-gross-revenue" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary tabular-nums whitespace-nowrap">R$ 4.200,00</span>
+        </div>
+      </section>
+
+      <!-- Day-by-Day Ledger -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Lançamentos por dia">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Lançamentos diários</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Toque para editar</span>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul id="history-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md divide-y divide-dark-outline-variant">
+          <li>
+            <button type="button" data-day="Sex, 18 Dez (Hoje)" data-cuts="8" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sex, 18 Dez</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-primary-container text-dark-on-primary-container px-gutter-xs rounded-sm">Hoje</span>
+                </div>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">8 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 280,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Qui, 17 Dez" data-cuts="9" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Qui, 17 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">9 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 315,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Qua, 16 Dez" data-cuts="7" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Qua, 16 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">7 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 245,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Ter, 15 Dez" data-cuts="10" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Ter, 15 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">10 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 350,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Sáb, 12 Dez" data-cuts="14" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sáb, 12 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">14 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 490,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Sex, 11 Dez" data-cuts="11" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sex, 11 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">11 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 385,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-day="Qui, 10 Dez" data-cuts="6" data-price="35" class="history-row w-full text-left flex items-center justify-between px-card-pad py-gutter-compact min-h-[60px] hover:bg-dark-surface transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Qui, 10 Dez</span>
+                <span data-design-text-token="label-sm" class="row-meta font-label text-label-sm text-dark-on-surface-variant tabular-nums">6 cortes · R$ 35,00/corte</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="row-total font-title text-title-md text-dark-primary tabular-nums">R$ 210,00</span>
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Edit Day Bottom Sheet Modal -->
+    <div id="edit-day-modal" hidden class="fixed inset-0 z-40 bg-matte-black/70 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-dark-surface-container-low rounded-t-xl border-t border-dark-outline-variant p-card-pad flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-day-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Editar dia</h3>
+          <button id="btn-close-modal" type="button" aria-label="Fechar" class="w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Cortes realizados</span>
+          <input id="modal-cuts-input" type="number" min="0" max="99" class="w-full min-h-[48px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant font-headline text-headline-md text-dark-on-surface tabular-nums">
+        </label>
+        <button id="btn-save-day-edit" type="button" class="w-full min-h-[48px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Atualizar registro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar (Shared Shell) -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../today/Hoje.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/Historico.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+          </a>
+        </li>
+        <li>
+          <a href="../expenses/Despesas.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Despesas</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Ajustes.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ajustes</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('edit-day-modal');
+      const modalTitle = document.getElementById('modal-day-title');
+      const modalInput = document.getElementById('modal-cuts-input');
+      const btnClose = document.getElementById('btn-close-modal');
+      const btnSave = document.getElementById('btn-save-day-edit');
+      let activeRow = null;
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      document.querySelectorAll('.history-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          activeRow = row;
+          modalTitle.textContent = 'Editar · ' + row.dataset.day;
+          modalInput.value = row.dataset.cuts;
+          modal.hidden = false;
+        });
+      });
+
+      btnClose.addEventListener('click', function () {
+        modal.hidden = true;
+      });
+
+      btnSave.addEventListener('click', function () {
+        if (!activeRow) return;
+        const cuts = Math.max(0, parseInt(modalInput.value || '0', 10) || 0);
+        const price = parseFloat(activeRow.dataset.price || '35');
+        activeRow.dataset.cuts = cuts;
+        activeRow.querySelector('.row-meta').textContent = cuts + ' cortes · ' + formatBRL(price) + '/corte';
+        activeRow.querySelector('.row-total').textContent = formatBRL(cuts * price);
+        modal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

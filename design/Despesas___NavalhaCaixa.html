@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despesas · NavalhaCaixa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f0e8b2eda1a605c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#131316',
+        'matte-surface': '#1B1B1E',
+        'charcoal-border': '#303033',
+        'off-white-ink': '#E4E1E6',
+        'soft-grey': '#ACAAAE',
+        'brushed-gold': '#F2CA50',
+        'brushed-brass': '#D4AF37',
+        'amber-brass': '#A16207',
+        'emerald-mint': '#79DB8D',
+        'crimson-soft': '#FFB4AB',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C5FFCA',
+        'light-on-primary-container': '#003916',
+        'light-surface': '#F7F6F3',
+        'light-on-surface': '#18181B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F3F0F4',
+        'light-on-surface-variant': '#707079',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-brass': '#A16207',
+        'light-on-brass': '#FFFFFF',
+        'light-brass-container': '#FFEEE0',
+        'light-on-brass-container': '#492900',
+        'dark-primary': '#F2CA50',
+        'dark-on-primary': '#3C2F00',
+        'dark-primary-container': '#3C2F00',
+        'dark-on-primary-container': '#FFE088',
+        'dark-surface': '#131316',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-on-surface-variant': '#ACAAAE',
+        'dark-outline': '#929094',
+        'dark-outline-variant': '#303033',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-brass': '#D4AF37',
+        'dark-on-brass': '#241A00',
+        'dark-brass-container': '#3C2F00',
+        'dark-on-brass-container': '#FFE088',
+        'dark-emerald': '#79DB8D',
+        'dark-on-emerald': '#003916',
+        'dark-emerald-container': '#005323',
+        'dark-on-emerald-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-compact': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['41px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col border-x border-dark-outline-variant">
+
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-compact flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">Felipe Cortes Barbearia</span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Dezembro 2026</span>
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Despesas e saldo</h1>
+
+      <!-- Top Summary Card with Stacked Progress Bar -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Comparativo de receita e despesas" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-compact">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Receita</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary tabular-nums whitespace-nowrap">R$ 4.200,00</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Despesas</span>
+            <span id="summary-expenses" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums whitespace-nowrap">R$ 1.180,00</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Saldo líquido</span>
+            <span id="summary-net" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums whitespace-nowrap">R$ 3.020,00</span>
+          </div>
+        </div>
+
+        <!-- Stacked Progress Bar (Expenses vs Revenue) -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="w-full h-3 rounded-full bg-dark-primary-container overflow-hidden flex" role="img" aria-label="Despesas representam 28% da receita mensal">
+            <div id="expense-bar" class="h-full bg-dark-error" style="width: 28%;"></div>
+            <div id="profit-bar" class="h-full bg-dark-primary flex-1"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="expense-ratio-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-error tabular-nums">28% comprometido em custos</span>
+            <span id="profit-ratio-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums">72% lucro</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Expense Action Button -->
+      <!-- COMPONENT: button-with-icon -->
+      <button id="btn-open-expense-sheet" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-compact rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Adicionar despesa</span>
+      </button>
+
+      <!-- Chronological Expenses List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Lista de despesas do mês">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Lançamentos de dezembro</h2>
+          <span id="expense-count" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">5 itens</span>
+        </div>
+
+        <!-- COMPONENT: list-trailing-action -->
+        <ul id="expense-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md divide-y divide-dark-outline-variant">
+          <li data-amount="650" class="expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change">
+            <a href="../edit-expense/EditarDespesa.html?cat=Aluguel%2FCadeira&amp;desc=Aluguel%20da%20cadeira&amp;amount=650.00&amp;date=15%20Dez" class="flex-1 flex items-center gap-gutter-compact min-w-0">
+              <span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chair</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Aluguel da cadeira</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">15 Dez · Aluguel/Cadeira</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="../edit-expense/EditarDespesa.html?cat=Aluguel%2FCadeira&amp;desc=Aluguel%20da%20cadeira&amp;amount=650.00&amp;date=15%20Dez" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- R$ 650,00</a>
+              <button type="button" aria-label="Excluir Aluguel da cadeira" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-amount="210" class="expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change">
+            <a href="../edit-expense/EditarDespesa.html?cat=Produtos%2FL%C3%A2minas&amp;desc=L%C3%A2minas%20e%20Pomada%20Matte&amp;amount=210.00&amp;date=12%20Dez" class="flex-1 flex items-center gap-gutter-compact min-w-0">
+              <span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Lâminas e Pomada Matte</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">12 Dez · Produtos/Lâminas</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="../edit-expense/EditarDespesa.html?cat=Produtos%2FL%C3%A2minas&amp;desc=L%C3%A2minas%20e%20Pomada%20Matte&amp;amount=210.00&amp;date=12%20Dez" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- R$ 210,00</a>
+              <button type="button" aria-label="Excluir Lâminas e Pomada Matte" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-amount="190" class="expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change">
+            <a href="../edit-expense/EditarDespesa.html?cat=Energia%2FInternet&amp;desc=Energia%20el%C3%A9trica%20e%20Wi-Fi&amp;amount=190.00&amp;date=08%20Dez" class="flex-1 flex items-center gap-gutter-compact min-w-0">
+              <span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Energia elétrica e Wi-Fi</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">08 Dez · Energia/Internet</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="../edit-expense/EditarDespesa.html?cat=Energia%2FInternet&amp;desc=Energia%20el%C3%A9trica%20e%20Wi-Fi&amp;amount=190.00&amp;date=08%20Dez" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- R$ 190,00</a>
+              <button type="button" aria-label="Excluir Energia elétrica e Wi-Fi" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-amount="85" class="expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change">
+            <a href="../edit-expense/EditarDespesa.html?cat=Marketing&amp;desc=Impulsionamento%20Instagram&amp;amount=85.00&amp;date=04%20Dez" class="flex-1 flex items-center gap-gutter-compact min-w-0">
+              <span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Impulsionamento Instagram</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">04 Dez · Marketing</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="../edit-expense/EditarDespesa.html?cat=Marketing&amp;desc=Impulsionamento%20Instagram&amp;amount=85.00&amp;date=04%20Dez" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- R$ 85,00</a>
+              <button type="button" aria-label="Excluir Impulsionamento Instagram" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+
+          <li data-amount="45" class="expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change">
+            <a href="../edit-expense/EditarDespesa.html?cat=Outros&amp;desc=Caf%C3%A9%20e%20descart%C3%A1veis&amp;amount=45.00&amp;date=02%20Dez" class="flex-1 flex items-center gap-gutter-compact min-w-0">
+              <span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Café e descartáveis</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">02 Dez · Outros</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="../edit-expense/EditarDespesa.html?cat=Outros&amp;desc=Caf%C3%A9%20e%20descart%C3%A1veis&amp;amount=45.00&amp;date=02%20Dez" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- R$ 45,00</a>
+              <button type="button" aria-label="Excluir Café e descartáveis" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Add Expense Bottom Sheet Modal -->
+    <div id="expense-sheet" hidden class="fixed inset-0 z-40 bg-matte-black/70 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-dark-surface-container-low rounded-t-xl border-t border-dark-outline-variant p-card-pad flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Nova despesa</h3>
+          <button id="btn-close-expense-sheet" type="button" aria-label="Fechar" class="w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Categoria</span>
+          <div class="flex flex-wrap gap-gutter-xs" id="category-chips">
+            <button type="button" data-cat="Aluguel/Cadeira" class="cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-primary bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Aluguel/Cadeira</button>
+            <button type="button" data-cat="Produtos/Lâminas" class="cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Produtos/Lâminas</button>
+            <button type="button" data-cat="Energia/Internet" class="cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Energia/Internet</button>
+            <button type="button" data-cat="Marketing" class="cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Marketing</button>
+            <button type="button" data-cat="Outros" class="cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Outros</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Descrição</span>
+          <input id="exp-desc-input" type="text" placeholder="Ex.: Pacote de lâminas" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-compact">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
+            <input id="exp-amount-input" type="number" step="0.01" min="0" placeholder="0,00" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Data</span>
+            <input id="exp-date-input" type="text" value="18 Dez" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface">
+          </label>
+        </div>
+
+        <button id="btn-save-expense" type="button" class="w-full min-h-[48px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Salvar despesa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar (Shared Shell) -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../today/Hoje.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/Historico.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+          </a>
+        </li>
+        <li>
+          <a href="../expenses/Despesas.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Despesas</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Ajustes.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ajustes</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const revenue = 4200;
+      const sheet = document.getElementById('expense-sheet');
+      const btnOpen = document.getElementById('btn-open-expense-sheet');
+      const btnClose = document.getElementById('btn-close-expense-sheet');
+      const btnSave = document.getElementById('btn-save-expense');
+      const expenseList = document.getElementById('expense-list');
+      let selectedCategory = 'Aluguel/Cadeira';
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function recalc() {
+        const items = expenseList.querySelectorAll('.expense-item');
+        let totalExp = 0;
+        items.forEach(function (el) { totalExp += parseFloat(el.dataset.amount || '0'); });
+        const net = revenue - totalExp;
+        const expPct = Math.min(100, Math.round((totalExp / revenue) * 100));
+        const profPct = Math.max(0, 100 - expPct);
+
+        document.getElementById('summary-expenses').textContent = formatBRL(totalExp);
+        document.getElementById('summary-net').textContent = formatBRL(net);
+        document.getElementById('expense-bar').style.width = expPct + '%';
+        document.getElementById('expense-ratio-label').textContent = expPct + '% comprometido em custos';
+        document.getElementById('profit-ratio-label').textContent = profPct + '% lucro';
+        document.getElementById('expense-count').textContent = items.length + (items.length === 1 ? ' item' : ' itens');
+      }
+
+      expenseList.addEventListener('click', function (e) {
+        const delBtn = e.target.closest('.btn-delete-expense');
+        if (delBtn) {
+          const item = delBtn.closest('.expense-item');
+          if (item) {
+            item.remove();
+            recalc();
+          }
+        }
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedCategory = chip.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(function (c) {
+            c.className = 'cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm';
+          });
+          chip.className = 'cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-primary bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm';
+        });
+      });
+
+      btnOpen.addEventListener('click', function () { sheet.hidden = false; });
+      btnClose.addEventListener('click', function () { sheet.hidden = true; });
+
+      btnSave.addEventListener('click', function () {
+        const desc = document.getElementById('exp-desc-input').value.trim() || selectedCategory;
+        const amount = parseFloat(document.getElementById('exp-amount-input').value || '0');
+        const date = document.getElementById('exp-date-input').value.trim() || '18 Dez';
+        if (amount <= 0) return;
+
+        const editHref = '../edit-expense/EditarDespesa.html?cat=' + encodeURIComponent(selectedCategory) + '&desc=' + encodeURIComponent(desc) + '&amount=' + encodeURIComponent(amount.toFixed(2)) + '&date=' + encodeURIComponent(date);
+        const li = document.createElement('li');
+        li.dataset.amount = amount;
+        li.className = 'expense-item flex items-center justify-between gap-gutter-sm px-card-pad py-gutter-compact min-h-[64px] hover:bg-dark-surface transition-colors duration-state-change';
+        li.innerHTML =
+          '<a href="' + editHref + '" class="flex-1 flex items-center gap-gutter-compact min-w-0">' +
+            '<span class="w-9 h-9 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>' +
+            '</span>' +
+            '<div class="flex flex-col min-w-0">' +
+              '<span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface"></span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant"></span>' +
+            '</div>' +
+          '</a>' +
+          '<div class="flex items-center gap-gutter-xs shrink-0">' +
+            '<a href="' + editHref + '" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error tabular-nums hover:underline">- ' + formatBRL(amount) + '</a>' +
+            '<button type="button" aria-label="Excluir despesa" class="btn-delete-expense w-9 h-9 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-error-container transition-colors duration-state-change">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+            '</button>' +
+          '</div>';
+        li.querySelector('.text-label-lg').textContent = desc;
+        li.querySelector('.text-label-sm').textContent = date + ' · ' + selectedCategory;
+
+        expenseList.prepend(li);
+        document.getElementById('exp-desc-input').value = '';
+        document.getElementById('exp-amount-input').value = '';
+        sheet.hidden = true;
+        recalc();
+      });
+    })();
+  </script>
+
+
+</body></html>

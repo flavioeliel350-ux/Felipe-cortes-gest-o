@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Despesa · Felipe Cortes Barbearia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f0e8b2eda1a605c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#131316',
+        'matte-surface': '#1B1B1E',
+        'charcoal-border': '#303033',
+        'off-white-ink': '#E4E1E6',
+        'soft-grey': '#ACAAAE',
+        'brushed-gold': '#F2CA50',
+        'brushed-brass': '#D4AF37',
+        'amber-brass': '#A16207',
+        'emerald-mint': '#79DB8D',
+        'crimson-soft': '#FFB4AB',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C5FFCA',
+        'light-on-primary-container': '#003916',
+        'light-surface': '#F7F6F3',
+        'light-on-surface': '#18181B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F3F0F4',
+        'light-on-surface-variant': '#707079',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-brass': '#A16207',
+        'light-on-brass': '#FFFFFF',
+        'light-brass-container': '#FFEEE0',
+        'light-on-brass-container': '#492900',
+        'dark-primary': '#F2CA50',
+        'dark-on-primary': '#3C2F00',
+        'dark-primary-container': '#3C2F00',
+        'dark-on-primary-container': '#FFE088',
+        'dark-surface': '#131316',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-on-surface-variant': '#ACAAAE',
+        'dark-outline': '#929094',
+        'dark-outline-variant': '#303033',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-brass': '#D4AF37',
+        'dark-on-brass': '#241A00',
+        'dark-brass-container': '#3C2F00',
+        'dark-on-brass-container': '#FFE088',
+        'dark-emerald': '#79DB8D',
+        'dark-on-emerald': '#003916',
+        'dark-emerald-container': '#005323',
+        'dark-on-emerald-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-compact': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['41px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col border-x border-dark-outline-variant">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-compact flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../expenses/Despesas.html" aria-label="Voltar para Despesas" class="w-10 h-10 -ml-gutter-xs rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">Editar despesa</h1>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-brass-container bg-dark-brass-container px-gutter-sm py-gutter-xs rounded-full shrink-0">Dezembro 2026</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+
+      <!-- Selected Expense Preview Strip -->
+      <section aria-label="Resumo da despesa selecionada" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-compact min-w-0">
+          <span class="w-10 h-10 rounded-full bg-dark-error-container text-dark-error flex items-center justify-center shrink-0">
+            <span id="preview-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">chair</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span id="preview-desc" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Aluguel da cadeira</span>
+            <span id="preview-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">15 Dez · Aluguel/Cadeira</span>
+          </div>
+        </div>
+        <span id="preview-amount" data-design-text-token="title-md" class="font-title text-title-md text-dark-error tabular-nums shrink-0">- R$ 650,00</span>
+      </section>
+
+      <!-- Edit Expense Form Card -->
+      <!-- COMPONENT: card-action -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" aria-label="Formulário de edição de despesa" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-md">
+        <!-- Category Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Categoria</span>
+          <div class="flex flex-wrap gap-gutter-xs" id="edit-category-chips">
+            <button type="button" data-cat="Aluguel/Cadeira" data-icon="chair" class="edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-primary bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Aluguel/Cadeira</button>
+            <button type="button" data-cat="Produtos/Lâminas" data-icon="content_cut" class="edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Produtos/Lâminas</button>
+            <button type="button" data-cat="Energia/Internet" data-icon="bolt" class="edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Energia/Internet</button>
+            <button type="button" data-cat="Marketing" data-icon="campaign" class="edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Marketing</button>
+            <button type="button" data-cat="Outros" data-icon="local_cafe" class="edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm">Outros</button>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Descrição</span>
+          <input id="edit-desc-input" type="text" value="Aluguel da cadeira" placeholder="Ex.: Pacote de lâminas" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </label>
+
+        <!-- Amount & Date -->
+        <div class="grid grid-cols-2 gap-gutter-compact">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Valor (R$)</span>
+            <input id="edit-amount-input" type="number" step="0.01" min="0" value="650.00" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Data</span>
+            <input id="edit-date-input" type="text" value="15 Dez" class="w-full min-h-[44px] px-gutter-compact rounded bg-dark-surface border border-dark-outline-variant text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-save-edit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-compact rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 active:scale-[0.99] transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Salvar alterações</span>
+          </button>
+
+          <button id="btn-delete-edit" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-compact rounded bg-dark-error-container border border-dark-error/40 text-dark-error font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg">Excluir despesa</span>
+          </button>
+
+          <p id="edit-feedback-msg" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary text-center pt-gutter-xs"></p>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar (Shared Shell) -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../today/Hoje.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/Historico.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+          </a>
+        </li>
+        <li>
+          <a href="../expenses/Despesas.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Despesas</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Ajustes.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ajustes</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const descInput = document.getElementById('edit-desc-input');
+      const amountInput = document.getElementById('edit-amount-input');
+      const dateInput = document.getElementById('edit-date-input');
+      const previewIcon = document.getElementById('preview-icon');
+      const previewDesc = document.getElementById('preview-desc');
+      const previewMeta = document.getElementById('preview-meta');
+      const previewAmount = document.getElementById('preview-amount');
+      const feedbackMsg = document.getElementById('edit-feedback-msg');
+      let selectedCategory = 'Aluguel/Cadeira';
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updatePreview() {
+        const desc = descInput.value.trim() || selectedCategory;
+        const amount = parseFloat(amountInput.value || '0');
+        const date = dateInput.value.trim() || '15 Dez';
+        previewDesc.textContent = desc;
+        previewMeta.textContent = date + ' · ' + selectedCategory;
+        previewAmount.textContent = '- ' + formatBRL(Math.max(0, amount));
+      }
+
+      function selectCategory(cat) {
+        selectedCategory = cat;
+        document.querySelectorAll('.edit-cat-chip').forEach(function (c) {
+          if (c.dataset.cat === cat) {
+            previewIcon.textContent = c.dataset.icon || 'receipt_long';
+            c.className = 'edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-primary bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm';
+          } else {
+            c.className = 'edit-cat-chip px-gutter-compact py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-label text-label-sm';
+          }
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('desc')) descInput.value = params.get('desc');
+      if (params.has('amount')) amountInput.value = params.get('amount');
+      if (params.has('date')) dateInput.value = params.get('date');
+      if (params.has('cat')) selectCategory(params.get('cat'));
+      updatePreview();
+
+      document.querySelectorAll('.edit-cat-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectCategory(chip.dataset.cat);
+          updatePreview();
+        });
+      });
+
+      [descInput, amountInput, dateInput].forEach(function (input) {
+        input.addEventListener('input', updatePreview);
+      });
+
+      document.getElementById('btn-save-edit').addEventListener('click', function () {
+        updatePreview();
+        feedbackMsg.className = 'font-label text-label-sm text-dark-primary text-center pt-gutter-xs';
+        feedbackMsg.textContent = 'Alterações salvas.';
+        feedbackMsg.hidden = false;
+      });
+
+      document.getElementById('btn-delete-edit').addEventListener('click', function () {
+        feedbackMsg.className = 'font-label text-label-sm text-dark-error text-center pt-gutter-xs';
+        feedbackMsg.textContent = 'Despesa excluída do lançamento.';
+        feedbackMsg.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "NavalhaCaixa · Felipe Cortes Barbearia",
+  "description": "Controle diário de cortes, despesas e saldo líquido mensal para barbearias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
