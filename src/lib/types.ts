@@ -18,7 +18,7 @@ export const EXPENSE_CATEGORIES: readonly ExpenseCategory[] = [
 ] as const;
 
 export const APP_LOGO_URL =
-  '/assets/aistudio/WhatsApp_Image_2026-12-18_at_20.04.38_397c7ce9.jpeg';
+  './assets/aistudio/WhatsApp_Image_2026-12-18_at_20.04.38_397c7ce9.jpeg';
 
 export const VALIDATION_BOUNDS = {
   timePattern: /^[0-2][0-9]:[0-5][0-9]$/,

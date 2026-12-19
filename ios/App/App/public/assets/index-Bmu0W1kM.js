@@ -12152,7 +12152,7 @@ var EXPENSE_CATEGORIES = [
 	"Marketing",
 	"Outros"
 ];
-var APP_LOGO_URL = "/assets/aistudio/WhatsApp_Image_2026-12-18_at_20.04.38_397c7ce9.jpeg";
+var APP_LOGO_URL = "./assets/aistudio/WhatsApp_Image_2026-12-18_at_20.04.38_397c7ce9.jpeg";
 var VALIDATION_BOUNDS = {
 	timePattern: /^[0-2][0-9]:[0-5][0-9]$/,
 	shopNameMaxLength: 80,
@@ -14470,4 +14470,9 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/main.tsx
+if (typeof window !== "undefined" && "serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+	if (!Boolean(window.Capacitor?.isNativePlatform?.())) window.addEventListener("load", () => {
+		navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+	});
+}
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
