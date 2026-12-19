@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Clock,
   Pencil,
@@ -58,17 +58,27 @@ export function TodayView({
   const [modalTime, setModalTime] = useState('');
   const [modalPrice, setModalPrice] = useState('');
 
+  const prevDefaultPriceRef = useRef(defaultCutPrice);
+
   useEffect(() => {
-    if (defaultCutPrice > 0 && priceInput === '') {
-      setPriceInput(defaultCutPrice.toFixed(2));
+    if (prevDefaultPriceRef.current !== defaultCutPrice) {
+      prevDefaultPriceRef.current = defaultCutPrice;
+      if (defaultCutPrice > 0) {
+        setPriceInput(defaultCutPrice.toFixed(2));
+        setFeedback((prev) => (prev?.isError ? null : prev));
+      }
     }
-  }, [defaultCutPrice, priceInput]);
+  }, [defaultCutPrice]);
 
   function handleAddSubmit(e?: React.FormEvent) {
     if (e) e.preventDefault();
-    const numeric = parseFloat(priceInput.replace(',', '.'));
-    if (!Number.isFinite(numeric) || numeric <= 0) {
-      setFeedback({ text: 'Defina um valor maior que R$ 0,00 para registrar.', isError: true });
+    const trimmed = priceInput.trim();
+    const numeric = parseFloat(trimmed.replace(',', '.'));
+    if (!trimmed || !Number.isFinite(numeric) || numeric <= 0) {
+      setFeedback({
+        text: 'Informe um valor maior que R$ 0,00 para adicionar o corte.',
+        isError: true,
+      });
       return;
     }
     const rounded = Math.round(numeric * 100) / 100;
@@ -179,7 +189,7 @@ export function TodayView({
               </span>
             </header>
 
-            <form onSubmit={handleAddSubmit} className="flex flex-col gap-gutter-sm">
+            <form onSubmit={handleAddSubmit} noValidate className="flex flex-col gap-gutter-sm">
               <div className="flex flex-col gap-gutter-xs">
                 <label htmlFor="custom-cut-price" className="w-full flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-md text-dark-on-surface">
@@ -199,12 +209,17 @@ export function TodayView({
                       step="0.01"
                       min="0"
                       value={priceInput}
+                      aria-invalid={feedback?.isError ? true : undefined}
                       onChange={(e) => {
                         setPriceInput(e.target.value);
                         if (feedback?.isError) setFeedback(null);
                       }}
                       placeholder="0,00"
-                      className="w-full min-h-[48px] pl-10 pr-gutter-compact py-gutter-sm rounded bg-dark-surface border border-dark-outline-variant font-headline text-headline-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"
+                      className={`w-full min-h-[48px] pl-10 pr-gutter-compact py-gutter-sm rounded bg-dark-surface border font-headline text-headline-md text-dark-on-surface tabular-nums focus:outline-none ${
+                        feedback?.isError
+                          ? 'border-dark-error focus:border-dark-error focus:ring-1 focus:ring-dark-error'
+                          : 'border-dark-outline-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary'
+                      }`}
                     />
                   </div>
                 </label>
@@ -247,6 +262,7 @@ export function TodayView({
 
               {feedback && (
                 <p
+                  role={feedback.isError ? 'alert' : 'status'}
                   className={`font-label text-label-sm text-center ${
                     feedback.isError ? 'text-dark-error' : 'text-dark-brass'
                   }`}
