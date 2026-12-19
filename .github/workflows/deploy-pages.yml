@@ -40,6 +40,21 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Verify built PWA assets and relative paths
+        run: |
+          touch dist/.nojekyll
+          for file in index.html manifest.webmanifest sw.js apple-touch-icon.png icon-192.png icon-512.png; do
+            if [ ! -s "dist/$file" ]; then
+              echo "Missing or empty build asset: dist/$file"
+              exit 1
+            fi
+          done
+          if grep -qE '(src|href)="/(assets|favicon|icon|apple-touch-icon|manifest)' dist/index.html; then
+            echo "Found root-relative asset URL in dist/index.html (expected ./ relative paths)"
+            exit 1
+          fi
+          echo "All PWA assets and relative paths verified."
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -60,3 +75,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Print live URL
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          echo "================================================"
+          echo "Live GitHub Pages URL: $PAGE_URL"
+          echo "================================================"
+          {
+            echo "### GitHub Pages Deployment"
+            echo ""
+            echo "Live app URL: [$PAGE_URL]($PAGE_URL)"
+          } >> "$GITHUB_STEP_SUMMARY"
