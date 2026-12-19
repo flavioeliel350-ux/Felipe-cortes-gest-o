@@ -77,7 +77,8 @@ jobs:
           mkdir -p build/Payload
           cp -R build/CorteCaixa.xcarchive/Products/Applications/App.app build/Payload/
           cd build
-          zip -r -9 CorteCaixa-unsigned.ipa Payload
+          zip -r -y -9 CorteCaixa-unsigned.ipa Payload
+          test -s CorteCaixa-unsigned.ipa
           ls -lh CorteCaixa-unsigned.ipa
 
       # ------------------------------------------------------------------
@@ -97,10 +98,10 @@ jobs:
       # 3. Point the upload artifact/release path to your exported signed .ipa.
 
       - name: Upload unsigned IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: CorteCaixa-unsigned-ipa
           path: build/CorteCaixa-unsigned.ipa
+          archive: false
           if-no-files-found: error
           retention-days: 30
 
