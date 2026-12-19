@@ -1,0 +1,112 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    name: Build CorteCaixa IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --legacy-peer-deps
+          fi
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Sync web build into iOS project
+        run: |
+          if [ ! -d ios ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+          if [ ! -d ios/App/Pods ]; then
+            cd ios/App && pod install
+          fi
+
+      - name: Verify iOS app icon and bundle ID
+        run: |
+          icon="ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          if [ ! -s "$icon" ]; then
+            echo "Missing or empty iOS app icon: $icon"
+            exit 1
+          fi
+          grep -q 'com.francielix.cortecaixa' ios/App/App.xcodeproj/project.pbxproj
+          echo "iOS app icon and bundle ID verified."
+
+      - name: Archive iOS app (unsigned)
+        run: |
+          mkdir -p build
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/CorteCaixa.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        run: |
+          rm -rf build/Payload build/CorteCaixa-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R build/CorteCaixa.xcarchive/Products/Applications/App.app build/Payload/
+          cd build
+          zip -r -9 CorteCaixa-unsigned.ipa Payload
+          ls -lh CorteCaixa-unsigned.ipa
+
+      # ------------------------------------------------------------------
+      # Optional: Signed IPA for TestFlight / App Store / Ad-Hoc
+      # ------------------------------------------------------------------
+      # The default workflow generates an unsigned .ipa (zero Apple secrets
+      # required) that can be installed via AltStore, Sideloadly, or TrollStore.
+      # To build a signed .ipa with an Apple Developer account:
+      # 1. Add these repository secrets (Settings > Secrets and variables > Actions):
+      #      - IOS_CERTIFICATE_BASE64       : base64 of your .p12 distribution certificate
+      #      - IOS_CERTIFICATE_PASSWORD     : password for the .p12 certificate
+      #      - IOS_PROVISION_PROFILE_BASE64 : base64 of your .mobileprovision file
+      #      - KEYCHAIN_PASSWORD            : any temporary keychain password
+      #      - APPLE_TEAM_ID                : your 10-character Apple Developer Team ID
+      # 2. Import the certificate and provisioning profile into a temporary keychain,
+      #    then run xcodebuild archive + -exportArchive using an ExportOptions.plist.
+      # 3. Point the upload artifact/release path to your exported signed .ipa.
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CorteCaixa-unsigned-ipa
+          path: build/CorteCaixa-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload IPA to GitHub Release (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/CorteCaixa-unsigned.ipa
+          generate_release_notes: true
